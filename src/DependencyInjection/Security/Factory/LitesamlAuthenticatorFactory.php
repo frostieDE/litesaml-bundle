@@ -58,7 +58,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
             ->setArgument('$serviceProviderWrapper', new Reference($wrapperId))
             ->setArgument('$usernameMapper', new Reference($config['username_mapper']))
             ->setArgument('$userCreator', null) // default value is overridden later
-            ->setArgument('$userUpdater', new Reference($config['user_updater'])) // default value is overridden later
+            ->setArgument('$userUpdater', null) // default value is overridden later
             ->setArgument('$successHandler', new Reference($this->createAuthenticationSuccessHandler($container, $firewallName, $config)))
             ->setArgument('$failureHandler', new Reference($this->createAuthenticationFailureHandler($container, $firewallName, $config)));
 
