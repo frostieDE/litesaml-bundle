@@ -3,11 +3,9 @@
 namespace FrostieDE\LitesamlBundle\Controller;
 
 use Litesaml\ServiceProviderWrapper;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
 
-class MetadataController extends AbstractController {
+class MetadataController {
 
     public function __invoke(
         ServiceProviderWrapper $serviceProviderWrapper
