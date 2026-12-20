@@ -48,6 +48,7 @@ class LitesamlBundle extends AbstractBundle {
             ->end();
     }
 
+    #[Override]
     public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void {
         // Attribute extractor
         $container->setDefinition(AttributeExtractor::class, new ChildDefinition(AttributeExtractor::class));
