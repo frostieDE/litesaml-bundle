@@ -14,8 +14,6 @@ Service configuration:
 litesaml:
   # Configure identity provider
   idp:
-    # The entity ID of the identity provider
-    entity_id: 'https://your-sso.com/'
     # The metadata XML endpoint of the identity provider from which its configuration is fetched from (must be HTTPS)
     metadata_url: 'https://your-sso.com/saml/metadata.xml'
   # Configure service provider

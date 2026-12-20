@@ -31,7 +31,6 @@ final class IdentityProviderDiscovery implements ResetInterface {
     public function __construct(
         private readonly HttpClientInterface $httpClient,
         private readonly CacheInterface $cache,
-        private readonly string $entityId,
         private readonly string $metadataEndpoint,
         private readonly int $cacheTtl = 3600,
         private readonly string $cacheKey = 'litesaml.idp.metadata_xml'
@@ -97,7 +96,7 @@ final class IdentityProviderDiscovery implements ResetInterface {
 
     private function ensureSecureUrlOrThrow(): void {
         if(!$this->isSecureUrl($this->metadataEndpoint)) {
-            throw new AuthenticationException(sprintf('Metadata discovery document endpoint URL "%s" for identity provider with entity ID "%s" must use HTTPS.', $this->metadataEndpoint, $this->entityId));
+            throw new AuthenticationException(sprintf('Metadata discovery document endpoint URL "%s" must use HTTPS.', $this->metadataEndpoint));
         }
     }
 
@@ -110,7 +109,7 @@ final class IdentityProviderDiscovery implements ResetInterface {
 
             return $response;
         } catch (ExceptionInterface $e) {
-            throw new AuthenticationException(sprintf('Metadata discovery document for identity provider with ID "%s could not be fetched from "%s": "%s"', $this->entityId, $this->metadataEndpoint, $e->getMessage()), previous: $e);
+            throw new AuthenticationException(sprintf('Metadata discovery could not be fetched from "%s": "%s"', $this->metadataEndpoint, $e->getMessage()), previous: $e);
         }
     }
 

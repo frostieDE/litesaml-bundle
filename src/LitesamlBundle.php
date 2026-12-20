@@ -33,7 +33,6 @@ class LitesamlBundle extends AbstractBundle {
             ->children()
                 ->arrayNode('idp')
                     ->children()
-                        ->stringNode('entity_id')->isRequired()->end()
                         ->stringNode('metadata_url')->isRequired()->end()
                     ->end()
                 ->end()
@@ -58,7 +57,6 @@ class LitesamlBundle extends AbstractBundle {
         $container->getDefinition(IdentityProviderDiscovery::class)
             ->setLazy(true)
             ->setArgument('$httpClient', new Reference($config['http_client']))
-            ->setArgument('$entityId', $config['idp']['entity_id'])
             ->setArgument('$metadataEndpoint', $config['idp']['metadata_url'])
             ->addTag('kernel.reset', ['method' => 'reset']);
 
