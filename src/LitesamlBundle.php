@@ -3,10 +3,12 @@
 namespace FrostieDE\LitesamlBundle;
 
 use FrostieDE\LitesamlBundle\Controller\MetadataController;
+use FrostieDE\LitesamlBundle\DependencyInjection\Security\Factory\LitesamlAuthenticatorFactory;
 use FrostieDE\LitesamlBundle\Saml\AttributeExtractor;
 use FrostieDE\LitesamlBundle\Saml\IdentityProviderDiscovery;
 use FrostieDE\LitesamlBundle\Saml\ServiceProviderWrapperFactory;
 use Override;
+use Symfony\Bundle\SecurityBundle\DependencyInjection\SecurityExtension;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -15,6 +17,16 @@ use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 class LitesamlBundle extends AbstractBundle {
+
+    #[Override]
+    public function build(ContainerBuilder $container): void {
+        parent::build($container);
+
+        /** @var SecurityExtension $extension */
+        $extension = $container->getExtension('security');
+        $extension->addAuthenticatorFactory(new LitesamlAuthenticatorFactory());
+    }
+
     #[Override]
     public function configure(DefinitionConfigurator $definition): void {
         $definition->rootNode()
