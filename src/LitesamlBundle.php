@@ -16,6 +16,7 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Contracts\Cache\CacheInterface;
 
 class LitesamlBundle extends AbstractBundle {
 
@@ -57,6 +58,7 @@ class LitesamlBundle extends AbstractBundle {
         $container->setDefinition(IdentityProviderDiscovery::class, new Definition(IdentityProviderDiscovery::class));
         $container->getDefinition(IdentityProviderDiscovery::class)
             ->setLazy(true)
+            ->setArgument('$cache', new Reference(CacheInterface::class))
             ->setArgument('$httpClient', new Reference($config['http_client']))
             ->setArgument('$metadataEndpoint', $config['idp']['metadata_url'])
             ->addTag('kernel.reset', ['method' => 'reset']);

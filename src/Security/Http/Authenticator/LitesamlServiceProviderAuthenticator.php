@@ -40,7 +40,7 @@ readonly class LitesamlServiceProviderAuthenticator implements AuthenticatorInte
 
     public function __construct(
         private string $acsPath,
-        private ServiceProviderWrapper  $serviceProviderWrapper,
+        private ServiceProviderWrapper $serviceProviderWrapper,
         private HttpUtils $httpUtils,
         private UsernameMapperInterface $usernameMapper,
         private UserProviderInterface $userProvider,

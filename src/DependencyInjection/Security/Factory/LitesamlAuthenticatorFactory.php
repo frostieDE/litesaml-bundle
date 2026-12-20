@@ -2,6 +2,8 @@
 
 namespace FrostieDE\LitesamlBundle\DependencyInjection\Security\Factory;
 
+use FrostieDE\LitesamlBundle\Saml\AttributeExtractor;
+use FrostieDE\LitesamlBundle\Saml\IdentityProviderDiscovery;
 use FrostieDE\LitesamlBundle\Security\Http\Authenticator\LitesamlServiceProviderAuthenticator;
 use Litesaml\ServiceProviderWrapper;
 use Override;
@@ -12,6 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
 use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\Security\Http\HttpUtils;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class LitesamlAuthenticatorFactory extends AbstractFactory implements AuthenticatorFactoryInterface {
@@ -60,6 +63,9 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
             ->setArgument('$usernameMapper', new Reference($config['username_mapper']))
             ->setArgument('$userCreator', null) // default value is overridden later
             ->setArgument('$userUpdater', null) // default value is overridden later
+            ->setArgument('$httpUtils', new Reference(HttpUtils::class))
+            ->setArgument('$identityProviderDiscovery', new Reference(IdentityProviderDiscovery::class))
+            ->setArgument('$attributeExtractor', new Reference(AttributeExtractor::class))
             ->setArgument('$successHandler', new Reference($this->createAuthenticationSuccessHandler($container, $firewallName, $config)))
             ->setArgument('$failureHandler', new Reference($this->createAuthenticationFailureHandler($container, $firewallName, $config)));
 
