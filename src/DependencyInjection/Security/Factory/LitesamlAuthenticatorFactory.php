@@ -46,8 +46,8 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $wrapper = new Definition(ServiceProviderWrapper::class)
             ->setLazy(true)
             ->setFactory('ServiceProviderWrapperFactory::build')
-            ->setArgument(1, $config['check_path'])
-            ->setArgument(2, $config['slo_path']);
+            ->setArgument(0, $config['check_path'])
+            ->setArgument(1, $config['slo_path']);
         $container->setDefinition($wrapperId, $wrapper);
 
         // actual authenticator
