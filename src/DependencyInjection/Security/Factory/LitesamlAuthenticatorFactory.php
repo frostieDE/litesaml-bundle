@@ -49,7 +49,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $wrapperId = sprintf('security.authenticator.saml.wrapper.%s', $firewallName);
         $wrapper = new Definition(ServiceProviderWrapper::class)
             ->setLazy(true)
-            ->setFactory(['@' . ServiceProviderWrapperFactory::class, 'build'])
+            ->setFactory(new Reference(ServiceProviderWrapperFactory::class))
             ->setArgument(0, $config['check_path'])
             ->setArgument(1, $config['slo_path']);
         $container->setDefinition($wrapperId, $wrapper);

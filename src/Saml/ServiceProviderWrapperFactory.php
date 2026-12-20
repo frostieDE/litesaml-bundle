@@ -22,7 +22,7 @@ readonly class ServiceProviderWrapperFactory {
 
     }
 
-    public function build(
+    public function __invoke(
         string $acsPath,
         string $sloPath,
     ): ServiceProviderWrapper {
