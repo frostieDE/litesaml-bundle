@@ -4,6 +4,7 @@ namespace FrostieDE\LitesamlBundle\DependencyInjection\Security\Factory;
 
 use FrostieDE\LitesamlBundle\Saml\AttributeExtractor;
 use FrostieDE\LitesamlBundle\Saml\IdentityProviderDiscovery;
+use FrostieDE\LitesamlBundle\Saml\ServiceProviderWrapperFactory;
 use FrostieDE\LitesamlBundle\Security\Http\Authenticator\LitesamlServiceProviderAuthenticator;
 use Litesaml\ServiceProviderWrapper;
 use Override;
@@ -48,7 +49,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $wrapperId = sprintf('security.authenticator.saml.wrapper.%s', $firewallName);
         $wrapper = new Definition(ServiceProviderWrapper::class)
             ->setLazy(true)
-            ->setFactory('ServiceProviderWrapperFactory::build')
+            ->setFactory(ServiceProviderWrapperFactory::class . '::build')
             ->setArgument(0, $config['check_path'])
             ->setArgument(1, $config['slo_path']);
         $container->setDefinition($wrapperId, $wrapper);
