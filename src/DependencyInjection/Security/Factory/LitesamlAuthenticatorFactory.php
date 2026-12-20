@@ -21,6 +21,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $this->addOption('username_mapper', 'litesaml.username_mapper.simple');
         $this->addOption('user_creator', null);
         $this->addOption('user_updater', null);
+        $this->addOption('slo_path', null);
     }
 
     #[Override]
@@ -44,7 +45,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $wrapper = new ChildDefinition(ServiceProviderWrapper::class)
             ->setLazy(true)
             ->setFactory('ServiceProviderWrapperFactory::build')
-            ->setArgument(1, $config['acs_path'])
+            ->setArgument(1, $config['check_path'])
             ->setArgument(2, $config['slo_path']);
         $container->setDefinition($wrapperId, $wrapper);
 
@@ -52,7 +53,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
         $authenticatorId = sprintf('security.authenticator.saml.authenticator.%s', $firewallName);
         $authenticator = new ChildDefinition(LitesamlServiceProviderAuthenticator::class)
             ->setLazy(true)
-            ->setArgument('$acsPath', $config['acs_path'])
+            ->setArgument('$acsPath', $config['check_path'])
             ->setArgument('$userProvider', new Reference($userProviderId))
             ->setArgument('$serviceProviderWrapper', new Reference($wrapperId))
             ->setArgument('$usernameMapper', new Reference($config['username_mapper']))
