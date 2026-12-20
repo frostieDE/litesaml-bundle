@@ -9,6 +9,7 @@ use Symfony\Bundle\SecurityBundle\DependencyInjection\Security\Factory\AbstractF
 use Symfony\Bundle\SecurityBundle\DependencyInjection\Security\Factory\AuthenticatorFactoryInterface;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -42,7 +43,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
 
         // wrapper
         $wrapperId = sprintf('security.authenticator.saml.wrapper.%s', $firewallName);
-        $wrapper = new ChildDefinition(ServiceProviderWrapper::class)
+        $wrapper = new Definition(ServiceProviderWrapper::class)
             ->setLazy(true)
             ->setFactory('ServiceProviderWrapperFactory::build')
             ->setArgument(1, $config['check_path'])
@@ -51,7 +52,7 @@ class LitesamlAuthenticatorFactory extends AbstractFactory implements Authentica
 
         // actual authenticator
         $authenticatorId = sprintf('security.authenticator.saml.authenticator.%s', $firewallName);
-        $authenticator = new ChildDefinition(LitesamlServiceProviderAuthenticator::class)
+        $authenticator = new Definition(LitesamlServiceProviderAuthenticator::class)
             ->setLazy(true)
             ->setArgument('$acsPath', $config['check_path'])
             ->setArgument('$userProvider', new Reference($userProviderId))

@@ -12,6 +12,7 @@ use Symfony\Bundle\SecurityBundle\DependencyInjection\SecurityExtension;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -50,10 +51,10 @@ class LitesamlBundle extends AbstractBundle {
     #[Override]
     public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void {
         // Attribute extractor
-        $container->setDefinition(AttributeExtractor::class, new ChildDefinition(AttributeExtractor::class));
+        $container->setDefinition(AttributeExtractor::class, new Definition(AttributeExtractor::class));
 
         // Metadata discovery
-        $container->setDefinition(IdentityProviderDiscovery::class, new ChildDefinition(IdentityProviderDiscovery::class));
+        $container->setDefinition(IdentityProviderDiscovery::class, new Definition(IdentityProviderDiscovery::class));
         $container->getDefinition(IdentityProviderDiscovery::class)
             ->setLazy(true)
             ->setArgument('$httpClient', new Reference($config['http_client']))
@@ -61,14 +62,14 @@ class LitesamlBundle extends AbstractBundle {
             ->addTag('kernel.reset', ['method' => 'reset']);
 
         // ServiceProviderFactory
-        $container->setDefinition(ServiceProviderWrapperFactory::class, new ChildDefinition(ServiceProviderWrapperFactory::class));
+        $container->setDefinition(ServiceProviderWrapperFactory::class, new Definition(ServiceProviderWrapperFactory::class));
         $container->getDefinition(ServiceProviderWrapperFactory::class)
             ->setArgument('$entityId', $config['sp']['entity_id'])
             ->setArgument('$publicKeyPath', $config['sp']['public_key_file'])
             ->setArgument('$privateKeyPath', $config['sp']['private_key_file']);
 
         // Controller
-        $container->setDefinition(MetadataController::class, new ChildDefinition(MetadataController::class));
+        $container->setDefinition(MetadataController::class, new Definition(MetadataController::class));
         $container->getDefinition(MetadataController::class)
             ->addTag('kernel.controller');
     }
