@@ -73,6 +73,6 @@ class LitesamlBundle extends AbstractBundle {
         // Controller
         $container->setDefinition(MetadataController::class, new Definition(MetadataController::class));
         $container->getDefinition(MetadataController::class)
-            ->addTag('kernel.controller');
+            ->addTag('controller.service_arguments');
     }
 }
